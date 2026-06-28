@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+backend/.venv/
+backend/*.db
+backend/*.log
+scraper_errors.log
+
+web/node_modules/
+web/dist/
+
+.env
+*.local
+
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,83 @@
+# Config-driven clinic networks.
+#
+# Adding a network = ONE entry here. No core/runner changes needed.
+#
+# Required fields:
+#   source         unique source id (e.g. "inviva.kz")
+#   brand          display name used in clinic names
+#   domain         site domain (used for seed source_url and live fetch)
+#   n_cities       use the N largest cities
+#   categories     [lab, doctor, diagnostics, procedure, dental] or [all]
+#   premium        price multiplier vs the dictionary base price
+#   branches_big   branches per "big" city (Алматы/Астана/Шымкент/Караганда)
+#   branches_small branches per other city
+#   coverage       0..1 — fraction of the catalogue each branch offers
+#
+# Optional `live:` block — when present the scraper fetches real prices via CSS
+# selectors (falling back to seed data on failure). Omit it for seed-only sources.
+#   live:
+#     price_paths: ["/price"]      # paths appended to https://<domain>
+#     row_selector: "table tr"     # CSS for each price row/card
+#     name_selector: ".name"       # optional; default = first <td>/<div> text
+#     price_selector: ".price"     # optional; default = last <td>/<div> text
+
+networks:
+  - source: inviva.kz
+    brand: INVIVO
+    domain: invivo.kz
+    n_cities: 16
+    categories: [lab, procedure]
+    premium: 1.06
+    branches_big: 3
+    branches_small: 2
+    coverage: 0.16
+
+  - source: cmd.kz
+    brand: CMD
+    domain: cmd-online.kz
+    n_cities: 16
+    categories: [lab, procedure, diagnostics]
+    premium: 1.07
+    branches_big: 3
+    branches_small: 2
+    coverage: 0.13
+
+  - source: biomed.kz
+    brand: BioMed
+    domain: biomed.kz
+    n_cities: 14
+    categories: [lab, procedure]
+    premium: 1.0
+    branches_big: 2
+    branches_small: 3
+    coverage: 0.16
+
+  - source: diagnostika.kz
+    brand: RDC
+    domain: rdc.kz
+    n_cities: 12
+    categories: [all]
+    premium: 1.03
+    branches_big: 2
+    branches_small: 2
+    coverage: 0.11
+
+  - source: rahat-clinic.kz
+    brand: Rahat Clinic
+    domain: rahat-clinic.kz
+    n_cities: 10
+    categories: [all]
+    premium: 1.05
+    branches_big: 2
+    branches_small: 2
+    coverage: 0.11
+
+  - source: interteach.kz
+    brand: Interteach
+    domain: interteach.kz
+    n_cities: 8
+    categories: [all]
+    premium: 1.12
+    branches_big: 2
+    branches_small: 2
+    coverage: 0.11

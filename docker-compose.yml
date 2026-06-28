@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: med
+      POSTGRES_PASSWORD: med
+      POSTGRES_DB: medservice
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U med -d medservice"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://med:med@db:5432/medservice
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  # Scraping runs here, out of the API process: scheduler enqueues a job every
+  # 2 hours and the worker drains the scrape_job queue (also fed by POST /admin/parse).
+  worker:
+    build: ./backend
+    command: python -m app.worker
+    environment:
+      DATABASE_URL: postgresql+psycopg2://med:med@db:5432/medservice
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: ./web
+    depends_on:
+      - api
+    ports:
+      - "5173:80"
+
+volumes:
+  pgdata:
